@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manual de Administración W3B | Dr. J. Christian Tejeda Chávez</title>
+  <style>
+    :root {
+      --bg: #070708;
+      --surface: #0f0e0c;
+      --panel: #15130f;
+      --gold: #d6a656;
+      --gold-bright: #f5d89f;
+      --gold-soft: #e2c185;
+      --gold-deep: #a9752d;
+      --ink: #f7f2e9;
+      --muted: #cfc5b6;
+      --dim: #9c9182;
+      --line: rgba(214, 166, 86, 0.24);
+      --line-strong: rgba(214, 166, 86, 0.52);
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse 85% 45% at 85% 8%, rgba(214, 166, 86, 0.12), transparent 60%),
+        radial-gradient(ellipse 70% 40% at 15% 92%, rgba(169, 117, 45, 0.09), transparent 65%),
+        var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--gold-bright);
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    /* Barra flotante de acciones (se oculta al imprimir a PDF) */
+    .topbar-actions {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 10px 16px;
+      margin-bottom: 34px;
+      border-radius: 999px;
+      background: rgba(15, 14, 12, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .topbar-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .btn-export-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #ffebb8;
+      background: linear-gradient(180deg, #f8e1ae 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: #140e06;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-export-pdf:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(245, 216, 159, 0.35);
+    }
+
+    /* Portada del Manual */
+    .manual-hero {
+      position: relative;
+      padding: 48px 42px;
+      margin-bottom: 36px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background:
+        radial-gradient(circle at 88% 18%, rgba(245, 216, 159, 0.12), transparent 55%),
+        linear-gradient(160deg, #16130f 0%, #0b0a09 100%);
+      box-shadow:
+        0 28px 68px rgba(0, 0, 0, 0.78),
+        inset 0 0 0 6px rgba(7, 7, 8, 0.92),
+        inset 0 0 0 7px rgba(214, 166, 86, 0.22);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--gold-bright);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(30px, 4vw, 44px);
+      line-height: 1.1;
+      color: var(--gold-bright);
+    }
+
+    .hero-sub {
+      margin: 0 0 26px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    /* Tarjetas de enlaces directos interactivos */
+    .quick-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .link-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(10, 9, 8, 0.85);
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-bright);
+      background: rgba(214, 166, 86, 0.09);
+    }
+
+    .link-card-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .link-card-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .link-card-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--gold-bright);
+      word-break: break-all;
+      border-bottom: 1px solid rgba(245, 216, 159, 0.45);
+      padding-bottom: 2px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .link-card-cta {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    /* Secciones del manual */
+    .step-section {
+      padding: 30px 32px;
+      margin-bottom: 22px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: linear-gradient(165deg, rgba(21, 19, 15, 0.92), rgba(10, 9, 8, 0.96));
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 26px;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 24px;
+      color: var(--gold-bright);
+    }
+
+    .step-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    .step-list li {
+      margin-bottom: 8px;
+    }
+
+    .step-list strong {
+      color: var(--ink);
+    }
+
+    .inline-link {
+      color: var(--gold-bright);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(245, 216, 159, 0.55);
+    }
+
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(214, 166, 86, 0.12);
+      color: var(--gold-bright);
+      border: 1px solid rgba(214, 166, 86, 0.25);
+    }
+
+    /* Caja destacada de prueba práctica */
+    .practice-box {
+      padding: 26px 30px;
+      margin-top: 26px;
+      border-radius: 12px;
+      border: 1.5px solid var(--gold);
+      background:
+        radial-gradient(circle at top right, rgba(245, 216, 159, 0.12), transparent 60%),
+        rgba(22, 18, 12, 0.95);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .practice-box h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 21px;
+      color: var(--gold-bright);
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .mini-card {
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: rgba(8, 8, 9, 0.72);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .mini-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .callout-note {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-left: 3px solid var(--gold);
+      background: rgba(214, 166, 86, 0.06);
+      font-size: 13.5px;
+      color: var(--gold-soft);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .manual-footer {
+      margin-top: 38px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    /* Botón directo grande dentro de la prueba */
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f8e1ae 0%, var(--gold) 55%, var(--gold-deep) 100%);
+      color: #140e06 !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid #ffebb8;
+    }
+
+    .btn-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: rgba(10, 9, 8, 0.9);
+      color: var(--gold-bright) !important;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--gold);
+    }
+
+    @media (max-width: 780px) {
+      .quick-links-grid,
+      .two-col-grid {
+        grid-template-columns: 1fr;
+      }
+      .manual-hero {
+        padding: 32px 22px;
+      }
+      .step-section {
+        padding: 22px 20px;
+      }
+      .topbar-brand span {
+        display: none;
+      }
+    }
+
+    /* Estilos de exportación a PDF preservando enlaces clicables */
+    /* Detalles premium interactivos */
+    .manual-hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(460px, 75%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+      box-shadow: 0 0 18px rgba(245, 216, 159, 0.65);
+      pointer-events: none;
+    }
+
+    @keyframes fadeUpIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .manual-hero,
+    .step-section,
+    .practice-box {
+      animation: fadeUpIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .step-section:nth-of-type(1) { animation-delay: 0.08s; }
+    .step-section:nth-of-type(2) { animation-delay: 0.16s; }
+    .step-section:nth-of-type(3) { animation-delay: 0.24s; }
+    .practice-box { animation-delay: 0.32s; }
+
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 9px;
+      margin-left: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: rgba(214, 166, 86, 0.12);
+      color: var(--gold-bright);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .copy-chip:hover {
+      background: rgba(245, 216, 159, 0.2);
+      border-color: var(--gold-bright);
+    }
+
+    .copy-chip:active {
+      transform: scale(0.96);
+    }
+
+    .checklist-prueba {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist-prueba li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(214, 166, 86, 0.2);
+      background: rgba(8, 8, 9, 0.65);
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .checklist-prueba li label:hover {
+      border-color: var(--gold);
+      background: rgba(214, 166, 86, 0.08);
+    }
+
+    .checklist-prueba input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: #d6a656;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checklist-prueba input[type="checkbox"]:checked + span {
+      color: var(--gold-soft);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+
+    @media print {
+      @page {
+        size: letter portrait;
+        margin: 14mm;
+      }
+      .copy-chip {
+        border: none !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      body {
+        background: #0b0a09 !important;
+        color: #f7f2e9 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .topbar-actions {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .manual-hero,
+      .step-section,
+      .practice-box,
+      .link-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .inline-link,
+      .link-card-url {
+        color: #f5d89f !important;
+        text-decoration: underline !important;
+      }
+      .link-card,
+      .btn-primary-link,
+      .btn-secondary-link {
+        text-decoration: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Barra superior con botón para exportar a PDF -->
+    <div class="topbar-actions">
+      <div class="topbar-brand">
+        <span class="topbar-dot" aria-hidden="true"></span>
+        <span>Proyecto W3B · Manual de Administración</span>
+      </div>
+      <button type="button" class="btn-export-pdf" onclick="window.print()">
+        <span>Exportar a PDF</span>
+        <span aria-hidden="true">↓</span>
+      </button>
+    </div>
+
+    <!-- Portada -->
+    <header class="manual-hero">
+      <p class="eyebrow">Guía Rápida Interactiva · Entrega Técnica</p>
+      <h1>Manual de Edición del Sitio Web W3B</h1>
+      <p class="hero-sub">
+        Dr. J. Christian Tejeda Chávez · Cirugía Oral e Implantología.<br>
+        Todos los recuadros dorados y enlaces subrayados de este documento son <strong>clicables</strong>, tanto en el navegador como en la versión exportada en PDF.
+      </p>
+
+      <div class="quick-links-grid">
+        <a class="link-card" href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-label">01 · Panel de Edición</div>
+            <div class="link-card-title">Entrar a Pages CMS</div>
+            <span class="link-card-url">https://app.pagescms.org</span>
+          </div>
+          <div class="link-card-cta">Hacer clic para abrir →</div>
+        </a>
+
+        <a class="link-card" href="https://christiantejeda-v1.pages.dev" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-label">02 · Vista Previa Privada</div>
+            <div class="link-card-title">Ver Sitio Web (PIN: 2026)</div>
+            <span class="link-card-url">https://christiantejeda-v1.pages.dev</span>
+          </div>
+          <div class="link-card-cta">Hacer clic para revisar →</div>
+        </a>
+
+        <a class="link-card" href="https://github.com" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="link-card-label">03 · Titularidad y Respaldo</div>
+            <div class="link-card-title">Cuenta de GitHub</div>
+            <span class="link-card-url">https://github.com</span>
+          </div>
+          <div class="link-card-cta">Acceso al repositorio privado →</div>
+        </a>
+      </div>
+    </header>
+
+    <!-- Paso 1 -->
+    <section class="step-section">
+      <div class="step-header">
+        <span class="step-num">01</span>
+        <h2>Cómo iniciar sesión en el panel</h2>
+      </div>
+      <ol class="step-list">
+        <li>Haga clic en <a class="inline-link" href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a> desde su computadora o tablet.</li>
+        <li>Seleccione <strong>Sign in with GitHub</strong> e inicie sesión con su cuenta de GitHub (la misma con la que creó el repositorio privado).</li>
+        <li>En el listado de proyectos, abra <span class="inline-code">christiantejeda-v1</span> (rama <span class="inline-code">main</span>).</li>
+      </ol>
+      <div class="callout-note">
+        <strong>Acceso y propiedad:</strong> No necesita usuarios ni contraseñas adicionales. Al ser el titular del repositorio privado en GitHub, usted ya tiene acceso completo para editar y autorizar cambios.
+      </div>
+    </section>
+
+    <!-- Paso 2 -->
+    <section class="step-section">
+      <div class="step-header">
+        <span class="step-num">02</span>
+        <h2>Cómo editar cualquier texto de la página</h2>
+      </div>
+      <ol class="step-list">
+        <li>En el menú lateral izquierdo, dentro de <strong>Contenido</strong>, haga clic en <strong>Textos del Sitio</strong>.</li>
+        <li>Ubique el bloque que desea ajustar (Portada, Filosofía, Trayectoria, Equipo, Tecnología, Tratamientos, Cuidados, Planificación, Contacto o Avisos Legales).</li>
+        <li>Modifique el texto directamente en el campo correspondiente.</li>
+        <li>Presione el botón <strong>Save</strong> (arriba a la derecha).</li>
+        <li>Espere entre <strong>30 y 60 segundos</strong> y recargue <a class="inline-link" href="https://christiantejeda-v1.pages.dev" target="_blank" rel="noopener noreferrer">christiantejeda-v1.pages.dev</a> (PIN: <span class="inline-code">2026</span>) para ver su cambio reflejado.</li>
+      </ol>
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <strong>Diseño protegido</strong>
+          <p>Al editar desde el panel, los colores, animaciones, tipografías y la versión móvil no se alteran ni se desconfiguran.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Historial automático</strong>
+          <p>Cada vez que presiona <em>Save</em> se genera un respaldo automático en GitHub que permite volver a una versión anterior si lo desea.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paso 3 -->
+    <section class="step-section">
+      <div class="step-header">
+        <span class="step-num">03</span>
+        <h2>Cómo gestionar el Blog y las Guías Clínicas</h2>
+      </div>
+      <p style="margin-top:0; color:var(--muted);">
+        En el menú izquierdo, haga clic en <strong>Blog Educativo y Guías Clínicas</strong>. Cada artículo aparece como un elemento desplegable (<span class="inline-code">Item #1</span>, <span class="inline-code">Item #2</span>, etc.) con los siguientes campos:
+      </p>
+      <div class="two-col-grid">
+        <div class="mini-card">
+          <strong>Identificador URL (slug)</strong>
+          <p>Nombre corto en minúsculas y con guiones, sin espacios ni acentos (ejemplo: <span class="inline-code">cuidados-iniciales-cirugia</span>).</p>
+        </div>
+        <div class="mini-card">
+          <strong>Publicado (Interruptor)</strong>
+          <p>Active o desactive el botón para decidir si el artículo se muestra o se mantiene en borrador.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Fecha y Categoría</strong>
+          <p>Use formato <span class="inline-code">AAAA-MM-DD</span> (ejemplo: <span class="inline-code">2026-12-01</span>) y una etiqueta breve como <em>Postoperatorio</em>.</p>
+        </div>
+        <div class="mini-card">
+          <strong>Imagen de portada y Medios</strong>
+          <p>Puede cargar fotografías desde la sección <strong>Medios</strong> del menú izquierdo y asignarlas con su pie de imagen.</p>
+        </div>
+      </div>
+      <div class="callout-note">
+        <strong>Estado actual:</strong> La sección de Blog se mantiene oculta al público hasta que usted indique que desea habilitarla.
+      </div>
+    </section>
+
+    <!-- Paso 4: Prueba rápida -->
+    <section class="practice-box">
+      <p class="eyebrow" style="margin-bottom:8px;">Prueba Práctica Recomendada (2 minutos)</p>
+      <h3>Compruebe su acceso con un ajuste sencillo</h3>
+      <p style="margin:0 0 12px; color:var(--muted);">
+        Para confirmar que todo le resulta cómodo y sin complicaciones, le sugiero realizar esta prueba rápida cuando tenga un momento:
+      </p>
+      <ul class="checklist-prueba">
+        <li>
+          <label>
+            <input type="checkbox">
+            <span>Abra <a class="inline-link" href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">app.pagescms.org</a> e ingrese con su cuenta de GitHub.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span>Abra el repositorio <button type="button" class="copy-chip" data-copy="christiantejeda-v1" title="Clic para copiar">christiantejeda-v1</button> → <strong>Textos del Sitio</strong> y haga un cambio pequeño de prueba (por ejemplo, una palabra en <em>Cuidados postquirúrgicos</em>).</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span>Dé clic en <strong>Save</strong>, espere un minuto y abra <a class="inline-link" href="https://christiantejeda-v1.pages.dev" target="_blank" rel="noopener noreferrer">christiantejeda-v1.pages.dev</a> usando el PIN <button type="button" class="copy-chip" data-copy="2026" title="Clic para copiar">2026</button> para verificarlo.</span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox">
+            <span>Si en algún paso se le complica algo, me avisa por WhatsApp y lo revisamos juntos en un momento.</span>
+          </label>
+        </li>
+      </ul>
+
+      <div class="cta-row">
+        <a class="btn-primary-link" href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer">Abrir Panel Pages CMS →</a>
+        <a class="btn-secondary-link" href="https://christiantejeda-v1.pages.dev" target="_blank" rel="noopener noreferrer">Ver Sitio Privado (PIN: 2026) →</a>
+        <a class="btn-secondary-link" href="https://wa.me/524778336964" target="_blank" rel="noopener noreferrer">WhatsApp de Soporte →</a>
+      </div>
+    </section>
+
+    <!-- Pie -->
+    <footer class="manual-footer">
+      <span>Proyecto W3B · Dr. J. Christian Tejeda Chávez · Dominio reservado: <a class="inline-link" href="https://christiantejeda.mx" target="_blank" rel="noopener noreferrer">christiantejeda.mx</a></span>
+      <span>Soporte técnico directo por 3 meses · ManeMancino</span>
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-chip').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const texto = btn.getAttribute('data-copy') || btn.textContent.trim();
+        const original = btn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(texto).then(() => {
+            btn.textContent = '¡Copiado!';
+            setTimeout(() => { btn.textContent = original; }, 1600);
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
