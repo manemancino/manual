@@ -447,7 +447,108 @@
     .step-section:nth-of-type(1) { animation-delay: 0.08s; }
     .step-section:nth-of-type(2) { animation-delay: 0.16s; }
     .step-section:nth-of-type(3) { animation-delay: 0.24s; }
-    .practice-box { animation-delay: 0.32s; }
+    .step-section:nth-of-type(4) { animation-delay: 0.30s; }
+    .practice-box { animation-delay: 0.38s; }
+
+    .android-preview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(230px, 0.75fr);
+      gap: 20px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .phone-frame {
+      width: 248px;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12px;
+      border-radius: 30px;
+      border: 2px solid var(--gold);
+      background: linear-gradient(165deg, #1b1712 0%, #090807 100%);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.75);
+    }
+
+    .phone-screen {
+      border-radius: 22px;
+      padding: 14px 12px 16px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(214, 166, 86, 0.18), transparent 65%),
+        #0c0b0a;
+      border: 1px solid var(--line);
+    }
+
+    .phone-status {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--dim);
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+
+    .phone-menu-mock {
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: rgba(21, 19, 15, 0.95);
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      font-size: 11px;
+      color: var(--gold-bright);
+    }
+
+    .phone-menu-mock span {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 2px;
+    }
+
+    .phone-dock-label {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .phone-app-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid var(--gold);
+      background: rgba(214, 166, 86, 0.1);
+    }
+
+    .app-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #140e06;
+      background: linear-gradient(180deg, #f8e1ae 0%, var(--gold) 60%, var(--gold-deep) 100%);
+      border: 1px solid #ffebb8;
+    }
+
+    .app-badge-name {
+      font-size: 11px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @media (max-width: 780px) {
+      .android-preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .copy-chip {
       display: inline-flex;
@@ -686,7 +787,46 @@
       </div>
     </section>
 
-    <!-- Paso 4: Prueba rápida -->
+    <!-- Paso 4: Acceso directo en Samsung / Android -->
+    <section class="step-section">
+      <div class="step-header">
+        <span class="step-num">04</span>
+        <h2>Acceso directo en Samsung / Android (como app)</h2>
+      </div>
+      <div class="android-preview-grid">
+        <div>
+          <ol class="step-list">
+            <li>Abra el enlace en su teléfono (en iPhone equivale a <em>Agregar al inicio</em>).</li>
+            <li><strong>Si usa Google Chrome:</strong> toque los tres puntos (<strong>⋮</strong>) arriba a la derecha y elija <strong>Agregar a la pantalla principal</strong> (o <strong>Instalar aplicación</strong>).</li>
+            <li><strong>Si usa Samsung Internet:</strong> toque las tres rayitas (<strong>☰</strong>) abajo a la derecha → <strong>Agregar página a</strong> → <strong>Pantalla de inicio</strong>.</li>
+            <li>Confirme el nombre y toque <strong>Agregar</strong>; el ícono quedará en su pantalla de inicio como una app.</li>
+          </ol>
+          <div class="callout-note">
+            <strong>Tip:</strong> Si su pantalla de inicio está bloqueada, busque el ícono en la última página o en el cajón de aplicaciones.
+          </div>
+        </div>
+
+        <div class="phone-frame" aria-label="Vista previa de acceso directo en Samsung Android">
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>Samsung · Android</span>
+              <span>⋮ / ☰</span>
+            </div>
+            <div class="phone-menu-mock">
+              Agregar a la pantalla principal
+              <span>Chrome o Samsung Internet</span>
+            </div>
+            <div class="phone-dock-label">Pantalla de inicio</div>
+            <div class="phone-app-icon">
+              <div class="app-badge">W3B</div>
+              <div class="app-badge-name">Dr. Tejeda</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Paso 5: Prueba rápida -->
     <section class="practice-box">
       <p class="eyebrow" style="margin-bottom:8px;">Prueba Práctica Recomendada (2 minutos)</p>
       <h3>Compruebe su acceso con un ajuste sencillo</h3>
